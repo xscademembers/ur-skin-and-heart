@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
+import { SeoHead } from './components/SeoHead';
 import { DermatologyPage } from './pages/Dermatology';
 import { CardiologyPage } from './pages/Cardiology';
 import { BlogPage } from './pages/Blog';
@@ -10,6 +11,7 @@ import { GalleryPage } from './pages/Gallery';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { LoginPage } from './pages/Login';
 import { BlogDetailPage } from './pages/BlogDetail';
+import { getPageSeo } from './seo/config';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -21,10 +23,25 @@ const ScrollToTop = () => {
   return null;
 };
 
-// Protected Route Component
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
-  const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+  const isAuthenticated =
+    typeof window !== 'undefined' && localStorage.getItem('isAuthenticated') === 'true';
   return isAuthenticated ? <>{children}</> : <Navigate to="/login" replace />;
+};
+
+const AppSeo = () => {
+  const { pathname } = useLocation();
+  // Blog detail sets its own SeoHead once content loads.
+  if (/^\/blog\/.+/.test(pathname)) return null;
+  const seo = getPageSeo(pathname);
+  return (
+    <SeoHead
+      title={seo.title}
+      description={seo.description}
+      path={seo.path}
+      noindex={seo.noindex}
+    />
+  );
 };
 
 const App: React.FC = () => {
@@ -36,6 +53,7 @@ const App: React.FC = () => {
   return (
     <div className={`flex flex-col min-h-screen font-sans antialiased selection:bg-brand-blue selection:text-white ${isCardiology ? 'text-brand-blue' : 'text-brand-darkBlue'}`}>
       <ScrollToTop />
+      <AppSeo />
       {!isPrivate && <Header />}
       <main className="flex-grow">
         <Routes>

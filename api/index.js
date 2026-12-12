@@ -6,6 +6,7 @@ import multer from 'multer';
 import { Contact } from '../server/models/Contact.js';
 import { Blog } from '../server/models/Blog.js';
 import { Gallery } from '../server/models/Gallery.js';
+import { buildSitemapXml } from '../seo/sitemap.js';
 
 // Prefer IPv4 for DNS (helps some serverless / dual-stack environments)
 try {
@@ -265,6 +266,22 @@ app.get('/api/gallery', async (_req, res) => {
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }
+});
+
+app.get('/api/sitemap', async (_req, res) => {
+    const siteUrl = (process.env.VITE_SITE_URL || process.env.SITE_URL || 'https://urskinandheart.com').replace(/\/+$/, '');
+    let blogIds = [];
+    try {
+        await connectToDatabase();
+        const blogs = await Blog.find({}, { _id: 1 }).lean();
+        blogIds = blogs.map((b) => String(b._id));
+    } catch (error) {
+        console.warn('Sitemap blog lookup failed, serving static URLs only:', error.message);
+    }
+    const xml = buildSitemapXml({ siteUrl, blogIds });
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.status(200).send(xml);
 });
 
 app.post('/api/gallery', uploadMemory.single('image'), async (req, res) => {

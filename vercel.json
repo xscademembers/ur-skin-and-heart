@@ -9,11 +9,31 @@
     },
     "rewrites": [
         {
+            "source": "/sitemap.xml",
+            "destination": "/api/sitemap"
+        },
+        {
             "source": "/api/(.*)",
             "destination": "/api"
         },
         {
-            "source": "/(.*)",
+            "source": "/cardiology",
+            "destination": "/cardiology/index.html"
+        },
+        {
+            "source": "/blog",
+            "destination": "/blog/index.html"
+        },
+        {
+            "source": "/contact",
+            "destination": "/contact/index.html"
+        },
+        {
+            "source": "/gallery",
+            "destination": "/gallery/index.html"
+        },
+        {
+            "source": "/((?!api/).*)",
             "destination": "/index.html"
         }
     ]

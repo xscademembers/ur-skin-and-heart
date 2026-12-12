@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import { Calendar, User, ArrowLeft, Clock, Facebook, Twitter, Link2, BookOpen } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { BlogContent } from '../components/BlogContent';
+import { SeoHead } from '../components/SeoHead';
+import { SITE_NAME } from '../seo/config';
 
 interface BlogPost {
   _id: string;
@@ -95,8 +97,19 @@ export const BlogDetailPage: React.FC = () => {
     );
   }
 
+  const articlePath = `/blog/${blog._id}`;
+  const articleDescription =
+    (blog.excerpt || '').trim() ||
+    `Read ${blog.title} from ${SITE_NAME} specialists in Visakhapatnam.`;
+
   return (
     <div className="bg-[#f7f7f5] min-h-screen pt-20 pb-20">
+      <SeoHead
+        title={`${blog.title} | ${SITE_NAME}`}
+        description={articleDescription.slice(0, 160)}
+        path={articlePath}
+        image={blog.imageUrl}
+      />
       <motion.article
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}

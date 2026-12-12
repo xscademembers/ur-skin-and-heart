@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 import fs from 'fs';
 import multer from 'multer';
 import { list, getById, create, remove, update } from './store.js';
+import { buildSitemapXml } from '../seo/sitemap.js';
 
 dotenv.config();
 
@@ -176,6 +177,16 @@ app.delete('/api/gallery/:id', (req, res) => {
     }
 });
 
+app.get(['/api/sitemap', '/sitemap.xml'], (_req, res) => {
+    const siteUrl = (process.env.VITE_SITE_URL || process.env.SITE_URL || 'https://urskinandheart.com').replace(/\/+$/, '');
+    const blogs = list('blogs') || [];
+    const blogIds = blogs.map((b) => b._id || b.id).filter(Boolean);
+    const xml = buildSitemapXml({ siteUrl, blogIds });
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.status(200).send(xml);
+});
+
 app.use('/api', (_req, res) => {
     res.status(404).json({ success: false, message: 'API endpoint not found' });
 });
@@ -184,6 +195,13 @@ if (fs.existsSync(distDir)) {
     app.use(express.static(distDir));
     app.use((req, res, next) => {
         if (req.method !== 'GET') return next();
+        // Prefer prerendered HTML for known public routes.
+        const routeFile = req.path === '/'
+            ? path.join(distDir, 'index.html')
+            : path.join(distDir, req.path.replace(/^\//, ''), 'index.html');
+        if (fs.existsSync(routeFile)) {
+            return res.sendFile(routeFile);
+        }
         res.sendFile(path.join(distDir, 'index.html'));
     });
 } else {
