@@ -9,7 +9,7 @@ export const SITE_NAME = 'UR Skin & Heart Clinic';
 
 export const SITE_URL =
   (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_SITE_URL) ||
-  'https://urskinandheart.com';
+  'https://www.urskinandheartclinic.com';
 
 export const DEFAULT_OG_IMAGE =
   'https://storage.googleapis.com/clientmedia/Ur%20skin%20and%20Heart/ur%20logo.png';

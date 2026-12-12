@@ -2,7 +2,7 @@
  * Shared sitemap builder for Express (local) and Vercel API.
  * @param {{ siteUrl?: string, blogIds?: string[] }} opts
  */
-export function buildSitemapXml({ siteUrl = 'https://urskinandheart.com', blogIds = [] } = {}) {
+export function buildSitemapXml({ siteUrl = 'https://www.urskinandheartclinic.com', blogIds = [] } = {}) {
   const base = String(siteUrl).replace(/\/+$/, '');
   const staticPaths = [
     { path: '/', priority: '1.0' },

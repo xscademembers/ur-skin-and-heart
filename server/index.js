@@ -178,7 +178,7 @@ app.delete('/api/gallery/:id', (req, res) => {
 });
 
 app.get(['/api/sitemap', '/sitemap.xml'], (_req, res) => {
-    const siteUrl = (process.env.VITE_SITE_URL || process.env.SITE_URL || 'https://urskinandheart.com').replace(/\/+$/, '');
+    const siteUrl = (process.env.VITE_SITE_URL || process.env.SITE_URL || 'https://www.urskinandheartclinic.com').replace(/\/+$/, '');
     const blogs = list('blogs') || [];
     const blogIds = blogs.map((b) => b._id || b.id).filter(Boolean);
     const xml = buildSitemapXml({ siteUrl, blogIds });

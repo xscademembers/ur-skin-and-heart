@@ -269,7 +269,7 @@ app.get('/api/gallery', async (_req, res) => {
 });
 
 app.get('/api/sitemap', async (_req, res) => {
-    const siteUrl = (process.env.VITE_SITE_URL || process.env.SITE_URL || 'https://urskinandheart.com').replace(/\/+$/, '');
+    const siteUrl = (process.env.VITE_SITE_URL || process.env.SITE_URL || 'https://www.urskinandheartclinic.com').replace(/\/+$/, '');
     let blogIds = [];
     try {
         await connectToDatabase();

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /login
 
-Sitemap: https://urskinandheart.com/sitemap.xml
+Sitemap: https://www.urskinandheartclinic.com/sitemap.xml

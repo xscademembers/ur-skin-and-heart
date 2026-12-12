@@ -6,7 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 const distDir = path.join(root, 'dist');
 const serverEntry = path.join(distDir, 'server', 'entry-server.js');
-const siteUrl = (process.env.VITE_SITE_URL || 'https://urskinandheart.com').replace(/\/+$/, '');
+const siteUrl = (process.env.VITE_SITE_URL || 'https://www.urskinandheartclinic.com').replace(/\/+$/, '');
 
 const routes = ['/', '/cardiology', '/blog', '/contact', '/gallery'];
 
@@ -136,8 +136,12 @@ async function main() {
   }
 
   writeRobotsTxt();
-  // Sitemap is served dynamically at /sitemap.xml via API (includes blog posts).
-  // Do not write dist/sitemap.xml — a static file would override the Vercel rewrite.
+  // Ensure a static sitemap.xml is always in dist (Google fetches this path).
+  const publicSitemap = path.join(root, 'public', 'sitemap.xml');
+  if (fs.existsSync(publicSitemap)) {
+    fs.copyFileSync(publicSitemap, path.join(distDir, 'sitemap.xml'));
+    console.log('Copied sitemap.xml to dist');
+  }
 }
 
 main().catch((err) => {
